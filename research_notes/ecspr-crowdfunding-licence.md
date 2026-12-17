@@ -3,7 +3,7 @@
 - Date: 2026-12-17
 - Jurisdiction scope: EU level (Regulation (EU) 2020/1503 "ECSPR", read with MiFID II, MiCA and the DLT Pilot Regime), and national authorisation in Belgium (FSMA), the Netherlands (AFM) and France (AMF).
 - Repository scope boundary: `research_notes/profit-right-legal-form.md` (#23) already covers which national legal form the profit right should take and defers the ECSPR licence question to this issue. This note does not repeat that work. It uses its conclusion (profit-linked bonds or Genussscheine issued as securities, not bare contracts) as the starting point. Whether the token is a MiFID financial instrument in general is #18, broker/ATS risk is #21, transfer-agent rules are #22, GDPR/AML is #24 and tax is #25. This note only touches those where the ECSPR answer depends on them.
-- Method: EU law was read on EUR-Lex (the original OJ text and the EUR-Lex amendment history). Quotes from web pages (EUR-Lex, the ESMA Q&A tool, the FSMA, AFM and AMF sites, the Dutch official journals, GitHub and the Stellar docs) were checked character by character against the live page between 16 and 17 December 2026. Quotes from PDFs (ESMA guidelines, market report and compliance table, the AMF guides, the Belgian bill and Royal Decree, the Council document) were checked by exact phrase search in the PDF text. ESMA Q&As are cited by their ID in ESMA's Q&A tool, with the old number from the ECSPR Q&A document in brackets where there is one. Where a statement is my reading of a text and not what the text says, it is marked Interpretation. If I could not find a figure in an official source, the note says so instead of estimating.
+- Method: EU law was read on EUR-Lex (the original OJ text and the EUR-Lex amendment history). Quotes from web pages (EUR-Lex, the ESMA Q&A tool, the FSMA, AFM and AMF sites, the Dutch official journals, GitHub and the Stellar docs) were checked character by character against the live page between 16 and 17 December 2026. Quotes from PDFs (ESMA guidelines, trading venue Opinion, market report and compliance table, the AMF guides, the Belgian bill and Royal Decree, the Council document) were checked by exact phrase search in the PDF text. ESMA Q&As are cited by their ID in ESMA's Q&A tool, with the old number from the ECSPR Q&A document in brackets where there is one. Where a statement is my reading of a text and not what the text says, it is marked Interpretation. If I could not find a figure in an official source, the note says so instead of estimating.
 
 > **Disclaimer:** This is research to frame decisions, not legal advice. Final positions will be reviewed by qualified counsel.
 
@@ -13,11 +13,11 @@
 
 | Question | Answer | Main source |
 |---|---|---|
-| Can dvdnd use the ECSPR at all? | Only for raises up to EUR 5,000,000 per company over 12 months. The EUR 5-8M part of the EUR 1-8M raise size used in issue #18 is outside the Regulation. | ECSPR Art. 1(2)(c); ESMA_QA_2437 |
-| Is a profit-participation token admissible? | Yes if the right is built as a transferable security (for example a profit-linked bond). No if it stays a bare contractual profit share: it is then neither a security, nor an "admitted instrument" (shares only), nor an ECSPR "loan". | ECSPR Art. 2(1)(b), (m), (n); MiFID II Art. 4(1)(44) |
+| Can dvdnd use the ECSPR at all? | Only for raises up to EUR 5,000,000 per company over 12 months. A raise above that is outside the Regulation as a whole, so the top of the EUR 1-8M range used in issue #18 cannot use it. | ECSPR Art. 1(2)(c); ESMA_QA_2437 |
+| Is a profit-participation token admissible? | Yes if the right is a transferable security (for example a profit-linked bond). A bare contractual profit share is not an "admitted instrument" (shares only) or an ECSPR "loan", so it only qualifies if it is negotiable enough to be a transferable security, which is the #18 question. | ECSPR Art. 2(1)(b), (m), (n); MiFID II Art. 4(1)(44) |
 | Can it be a Stellar token? | Nothing in the ECSPR forbids it, but the ECSPR does not mention DLT either. MiFID II counts instruments "issued by means of distributed ledger technology" as financial instruments, and ESMA says the technical format does not change the classification. | MiFID II Art. 4(1)(15) as amended by Reg. 2022/858 Art. 18; ESMA Guidelines 1323, paras 11-12 |
-| Is on-chain trading among eligible holders compatible with the Art. 25 bulletin board? | Peer-to-peer transfers that the platform does not match look compatible. Any matching of buy and sell interests is not, unless the CSP also holds a MiFID trading-venue licence. Stellar's built-in order book is an open risk. | ECSPR Art. 25(2), recital 55; ESMA Q&A 2501; MiFID II Art. 4(1)(19), (22) |
-| Cost and time to get licensed | EU deadline: completeness check within 25 working days, then a decision within 3 months. AFM: EUR 200 per hour of work, capped at EUR 75,000, plus an annual levy from EUR 697. AMF: no application fee stated, EUR 2,550 per year. FSMA: no CSP-specific fee found, only a general EUR 2,500 authorisation fee. | ECSPR Art. 12(4), (8); AFM; AMF; FSMA (see section 3) |
+| Is on-chain trading among eligible holders compatible with the Art. 25 bulletin board? | Peer-to-peer transfers between holders who found each other outside the platform look compatible. Any system where buy and sell interests can interact is not, unless the CSP also holds a MiFID trading-venue licence. Stellar's built-in order book is an open risk. | ECSPR Art. 25(2), recital 55; ESMA_QA_2501; MiFID II Art. 1(7), 4(1)(19); ESMA Opinion ESMA70-156-6360 |
+| Cost and time to get licensed | EU deadline: completeness check within 25 working days, then a decision within 3 months. AFM: EUR 200 per hour of work, capped at EUR 75,000, plus an annual levy from EUR 697. AMF: no application fee stated, EUR 2,550 per year. FSMA: no CSP-specific fee published; a general EUR 2,500 authorisation fee may apply. | ECSPR Art. 12(4), (8); AFM; AMF; FSMA (see section 3) |
 | Can dvdnd stay "software"? | Only if a licensed CSP runs the platform and dvdnd supplies the technology as an outsourced function, or each company offers only its own raise. Today's design (multi-company marketplace, investor onboarding, escrow, vault) matches the CSP definition. | ECSPR Art. 2(1)(a), Art. 9; ESMA_QA_810, ESMA_QA_804 |
 
 ---
@@ -70,14 +70,14 @@ The ECSPR covers three kinds of instrument:
 
 Interpretation for dvdnd's profit right:
 - Built as a profit-linked bond or securitised Genussschein (the forms #23 recommends): this can be a transferable security under point (44)(b), and so admissible through Art. 2(1)(m). Whether a specific national instrument qualifies is still a national-law question for counsel.
-- Left as a bare contractual profit share (the current `app/src/lib/agreement.ts`): it is not a share, so not (n). It has no unconditional duty to repay principal with interest, so not a "loan" under (b). If it is not negotiable as a class, it is not (m) either. It then has no route into the ECSPR at all.
+- Left as a bare contractual profit share (the current `app/src/lib/agreement.ts`): it is not a share, so not (n). It has no unconditional duty to repay principal with interest, so not a "loan" under (b). If it is also not negotiable as a class, it is not (m) either, and then it has no route into the ECSPR. Whether the token form makes it negotiable is the #18 question. Section 2.2 shows that a whitelist and a lock-up alone do not stop a token from being a transferable security.
 - A hybrid (fixed principal repayment plus a profit-linked coupon) is not addressed by the loan definition. Counsel would have to decide whether it is a loan or a security.
 
 ESMA's MiCA guidelines point the same way. Crypto-assets that give "equivalent rights to those granted by shares, bonds" are treated as transferable securities, and bond-like tokens are those that "provide to their holders regular interest payments and/or promise the repayment of the principal at a future date" (ESMA Guidelines ESMA75453128700-1323, Annex III, paras 13 and 26). The guidelines do not use the phrase "profit-sharing rights".
 
 ### 1.4 Investor protection rules that change the product
 
-These apply to non-sophisticated investors and would change how dvdnd's raise flow works:
+The first four rows apply to non-sophisticated investors. The KIIS applies to every offer. Together they would change how dvdnd's raise flow works:
 
 | Rule | Text | Effect on dvdnd (Interpretation) |
 |---|---|---|
@@ -87,13 +87,15 @@ These apply to non-sophisticated investors and would change how dvdnd's raise fl
 | Reflection period | The investor may revoke "without giving a reason"; the period starts at the offer to invest "and shall expire after four calendar days" (Art. 22(2)-(3)) | The `offering` contract only refunds when a raise fails. A revocation path for the first four days is needed. |
 | KIIS | "drawn up by the project owner for each crowdfunding offer", in an official language of the authorising state or another accepted language, "a maximum of six sides of A4-sized paper format if printed" (Art. 23(2), (7)) | A KIIS per raise, next to the on-chain agreement hash. Delegated Regulation (EU) 2022/2119 sets the template. |
 
+ESMA allows a CSP to accept subscriptions only from sophisticated investors, as long as the website stays open to the public and does not push investors to ask for sophisticated status (ESMA_QA_2053). Interpretation: that would remove the first four steps for dvdnd, but not the KIIS.
+
 ### 1.5 Operating rules that collide with the current design
 
 | Rule | Text | Collision (Interpretation) |
 |---|---|---|
 | No stake in own offers | "Crowdfunding service providers shall not have any participation in any crowdfunding offer on their crowdfunding platforms" (Art. 8(1)). Shareholders "holding 20 %, or more", managers and employees cannot be project owners (Art. 8(2)) | dvdnd's own team could not raise on dvdnd. |
-| Client money | Where a provider handles payment transactions for securities, "they shall deposit the funds with" a central bank or "a credit institution authorised in accordance with Directive 2013/36/EU" (Art. 10(2)). It may provide payment services only if it, or the third party, "is a payment service provider in accordance with Directive (EU) 2015/2366" (Art. 10(4)). ESMA: "all payment services of a CSP must be performed by a payment services provider" (ESMA_QA_803, formerly Q&A 3.5) | Investor USDC sits in the `offering` escrow contract. Under MiCA, e-money tokens "shall be deemed to be electronic money" (MiCA Art. 48(2)), and electronic money is "funds" under PSD2 Art. 4(25). So the escrow is a payment question, not just a smart-contract detail. |
-| Custody | "An entity providing custody services shall hold an authorisation in accordance with Directive 2013/36/EU or 2014/65/EU" (Art. 10(3)); ESMA_QA_801 (formerly Q&A 3.3) | During lock-up, `claim_tokens` locks tokens "straight into the vault" and deauthorizes the wallet. Whether that is custody needs counsel. Leaving tokens in the investor's wallet with the lock done by authorization flags avoids the question in design terms. |
+| Client money | Where a provider handles payment transactions for securities, "they shall deposit the funds with" a central bank or "a credit institution authorised in accordance with Directive 2013/36/EU" (Art. 10(2)). It may provide payment services only if it, or the third party, "is a payment service provider in accordance with Directive (EU) 2015/2366" (Art. 10(4)). ESMA: "all payment services of a CSP must be performed by a payment services provider" (ESMA_QA_803, formerly Q&A 3.5) | Investor USDC sits in the `offering` escrow contract. Under MiCA, e-money tokens "shall be deemed to be electronic money" (MiCA Art. 48(2)), and electronic money is "funds" under PSD2 Art. 4(25). So the escrow is a payment question, not just a smart-contract detail. Even a CSP that provides no payment services must make sure that project owners accept funding only through a payment service provider (Art. 10(5)). If dvdnd or the CSP controls the escrow contract or its keys, holding the USDC may also be custody of crypto-assets for clients (MiCA Art. 3(1)(16)(a) and (17)), which needs authorisation under MiCA Art. 59(1). |
+| Custody | "An entity providing custody services shall hold an authorisation in accordance with Directive 2013/36/EU or 2014/65/EU" (Art. 10(3)); ESMA_QA_801 (formerly Q&A 3.3) | During lock-up, `claim_tokens` locks tokens "straight into the vault" and deauthorizes the wallet. Whether that is custody needs counsel. Leaving tokens in the investor's wallet with the lock done by authorization flags avoids the question in design terms. ESMA_QA_801 adds that, under recital 28, instruments that under national law are only registered with the project owner or its agent count as safekept by a qualified custodian. Whether an issuer-controlled Stellar asset can fall under that is a question for counsel. |
 | Capital | Prudential safeguards of "at least the higher of" "EUR 25 000" and "one quarter of the fixed overheads of the preceding year" (Art. 11(1)) | A fixed cost of becoming a CSP. |
 | SPVs | Through an SPV "only one illiquid or indivisible asset shall be offered" (Art. 3(6)) | Rules out a multi-company SPV run by the CSP. This matters for the Luxembourg compartment idea in #23. |
 
@@ -134,6 +136,12 @@ Interpretation:
 - Any order book, offer matching or automatic execution run by dvdnd does fit the Art. 25(2) prohibition and the MTF wording.
 - Open risk: the Stellar DEX. dvdnd's tokens are classic Stellar assets (`ARCHITECTURE.md`), and the README already plans for this: "After the lock-up, holders trade on Stellar's order book." (`README.md`). Stellar's documentation says a fully authorized account can "make and receive payments, place orders, and deposit into a liquidity pool" (developers.stellar.org, "Asset Design Considerations", section "Controlling access to an asset with flags"). Matching on that order book happens at protocol level. The texts do not say who, if anyone, "operates" that system. The same page describes no issuer setting that allows payments but blocks DEX offers. This should go to counsel before the planned order-book trading after lock-up goes live.
 
+The test is wider than the MTF wording above. MiFID II Art. 1(7) says "All multilateral systems in financial instruments shall operate either in accordance with the provisions of Title II concerning MTFs or OTFs or the provisions of Title III concerning regulated markets." ESMA's Opinion on the trading venue perimeter (ESMA70-156-6360, 2 February 2023) adds that the definition of a multilateral system "does not require the conclusion of a contract". It also says a bulletin board stays outside that definition only if it just aggregates and broadcasts interests, does not let users communicate or negotiate (match alerts included) and offers no way to execute (Annex, paras 22 and 29). Interpretation: a peer-to-peer transfer is only safe if buyer and seller found each other outside dvdnd's system.
+
+A bulletin board also comes with duties of its own. The CSP has to explain its nature, make sellers provide the KIIS, give non-sophisticated buyers the Art. 19(2) information and the Art. 21(4) risk warning, and mark any suggested reference price as non-binding (Art. 25(3) and (5)).
+
+Interpretation: Stellar's SEP-8 ("Regulated Assets") is a possible technical answer to the DEX question. It requires the issuer to set Authorization Required and Authorization Revocable, and an approval server run by the issuer decides on each transaction. That could allow transfers and refuse order-book offers. It would replace the current standing authorisation.
+
 ### 2.4 The DLT Pilot Regime as a secondary-market route
 
 The DLT Pilot Regime (Regulation (EU) 2022/858) allows a "DLT multilateral trading facility" that only admits DLT financial instruments to trading (Art. 2(6)). Today it is capped:
@@ -145,7 +153,7 @@ Only "a legal person who is authorised as an investment firm, or authorised to o
 
 The Commission proposed in December 2025 to raise the regime's threshold and remove the product-specific limits (COM(2025) 943, procedure 2025/0383(COD)). On 5 October 2026 the Presidency put a compromise text to the Council with a view to a general approach (Council document 13777/26). This is a step in an ongoing procedure, not adopted law.
 
-Interpretation: a DLT MTF would solve the secondary-trading question, but it needs an investment firm or market operator to run it. That is a different and much heavier licence than a CSP, and not something dvdnd could hold as a software company.
+Interpretation: a DLT MTF would solve the secondary-trading question, but it needs an investment firm or market operator to run it. That is a different and much heavier licence than a CSP, and not something dvdnd could hold as a software company. Because MiFID II now counts instruments issued by means of DLT as financial instruments, an existing MTF operator could also be a route.
 
 ---
 
@@ -188,11 +196,13 @@ Option B: a licensed CSP runs the platform and dvdnd supplies the software. The 
 
 Option C: each company offers only its own raise. ESMA says this is not a crowdfunding service (ESMA_QA_810), so the ECSPR does not apply. Other EU and national rules still do, starting with the Prospectus Regulation (#18) and, if the token is a security, MiFID II for anyone placing it or transmitting orders.
 
+Options A and B have one more advantage. An offer made through an authorised CSP is exempt from the prospectus obligation, "provided that it does not exceed the threshold laid down in point (c) of Article 1(2)" of the ECSPR (Prospectus Regulation Art. 1(4)(k), inserted by ECSPR Art. 46). Interpretation: Option C and raises above EUR 5M do not get this exemption.
+
 ### 4.2 What "staying software" would mean in practice
 
 This is an interpretation, based on Art. 2(1)(a), Art. 9 and Art. 10 ECSPR and ESMA_QA_801, ESMA_QA_803 and ESMA_QA_810.
 
-1. The marketplace. The multi-company listing and the investor journey would have to run under a licensed CSP's name (Option B), or be split into single-issuer pages (Option C).
+1. The marketplace. The multi-company listing and the investor journey would have to run under a licensed CSP's name (Option B), or each issuer would run its own offer on its own site, with dvdnd only licensing software and not presenting several issuers to investors (Option C, ESMA_QA_810).
 2. Order flow. dvdnd's front-end would no longer receive and pass on investors' subscriptions in its own name.
 3. The USDC escrow. It would have to run under a PSP or credit institution, not under contracts dvdnd administers.
 4. The vault during lock-up. It would move to an authorised custodian, or be replaced by a lock done through authorization flags in the investor's own wallet.
@@ -201,31 +211,31 @@ This is an interpretation, based on Art. 2(1)(a), Art. 9 and Art. 10 ECSPR and E
 
 ### 4.3 Raises above EUR 5M
 
-Above the ECSPR ceiling there is no crowdfunding licence to use. "Reception and transmission of orders" and "placing of financial instruments without a firm commitment basis" are MiFID II investment services (Annex I, Section A, points (1) and (7)), which need authorisation as an investment firm (MiFID II Art. 5(1)). The optional national exemption in MiFID II Art. 3(1) does not help: it covers only persons that "are not allowed to provide any investment service except the reception and transmission of orders" and/or advice. Interpretation: that excludes placing. Authorised CSPs are themselves outside MiFID II (Directive (EU) 2020/1504, which inserts Art. 2(1)(p) into MiFID II), but only for activity inside the ECSPR.
+Above the ECSPR ceiling there is no crowdfunding licence to use. "Reception and transmission of orders" and "placing of financial instruments without a firm commitment basis" are MiFID II investment services (Annex I, Section A, points (1) and (7)), which need authorisation as an investment firm (MiFID II Art. 5(1)). The optional national exemption in MiFID II Art. 3(1) does not help: it covers only persons that "are not allowed to provide any investment service except the reception and transmission of orders" and/or advice. Interpretation: that excludes placing. Authorised CSPs are themselves outside MiFID II (Directive (EU) 2020/1504, which inserts Art. 2(1)(p) into MiFID II). Interpretation: that exclusion does not cover a raise the ECSPR itself does not apply to, so placing it would still need a MiFID authorisation. Counsel should confirm this.
 
 ---
 
 ## What this means for dvdnd
 
-1. Fix the instrument first. The ECSPR route only exists if the profit right is a transferable security. The current `agreement.ts` contract right does not qualify. This builds on #23: issue a profit-linked bond or a securitised Genussschein, not a bare contract.
+1. Fix the instrument first. The ECSPR route needs a transferable security or an admitted instrument. A contract right recorded only in `agreement.ts` is not clearly either. Once it is a freely transferable token it may already count as a transferable security under MiFID II Art. 4(1)(44), and that is the #18 question; the label does not decide it. Building it as a profit-linked bond or a securitised Genussschein (#23) makes the ECSPR route clear.
 2. Cap ECSPR raises at EUR 5M per company per 12 months, counting earlier prospectus-exempt offers. Raises above that go through the Prospectus Regulation and a MiFID investment firm, which is outside a software company's reach.
-3. Prefer Option B for the first launch: partner with an authorised CSP. It keeps dvdnd a technology company, and it is the only route the ECSPR offers for a non-licensed party (Art. 9). Ask candidate CSPs early whether their home regulator accepts tokenised securities on Stellar, because the ECSPR is silent on it.
-4. If dvdnd later wants its own licence, start with the FSMA. English KIIS are accepted, the field is small (10 providers), and the passport covers dvdnd's target countries. First ask the FSMA for its CSP fees; only a general EUR 2,500 application fee is published. Budget for the EUR 25,000 minimum safeguards and for French-language documents when marketing in France.
+3. Prefer Option B for the first launch: partner with an authorised CSP. The CSP is the regulated party and may outsource operational functions to dvdnd under Art. 9, but it stays fully responsible, and the ECSPR has no tied-agent regime (ESMA_QA_804). So the platform must run in the CSP's name, with dvdnd as its technology supplier. ESMA's trading venue Opinion takes a similar line for trading systems: where an investment firm sets the rules and "merely uses a software provider", the firm is the operator and the software provider is not in scope (Annex, para 17). Ask candidate CSPs early whether their home regulator accepts tokenised securities on Stellar, because the ECSPR is silent on it.
+4. If dvdnd later wants its own licence, Belgium, the Netherlands and France all give the same passport, so the choice comes down to cost, speed and language. The Netherlands publishes the clearest costs and process. Belgium accepts an English KIIS for Belgian investors but has not published its CSP fees, so ask the FSMA and the AFM for fees and timelines before choosing. The host-state language rules (Art. 23(3), Art. 27(3)) apply in Germany, France, Czechia and Portugal whichever home state is chosen. Budget for the EUR 25,000 minimum safeguards.
 5. Change the contracts before any EU raise:
    - add a four-day revocation path to `offering` for non-sophisticated investors;
    - add an entry-test and loss-simulation step before `invest()`;
    - attach a KIIS to each raise;
    - route escrow through a PSP or credit institution;
    - reconsider holding locked tokens in `vault`.
-6. Hold the planned order-book trading until counsel has looked at the Stellar DEX. The README plans for holders to trade on Stellar's order book after lock-up, and authorised holders can place orders there. Until that question is answered, allow only peer-to-peer transfers that the platform does not match, which is the pattern Art. 25 and ESMA_QA_2501 describe.
+6. Hold the planned order-book trading until counsel has looked at the Stellar DEX. The README plans for holders to trade on Stellar's order book after lock-up, and authorised holders can place orders there. Until that question is answered, allow only peer-to-peer transfers between holders who found each other outside the platform, which is the pattern Art. 25 and ESMA_QA_2501 describe. SEP-8 per-transaction approval is worth testing as the technical way to enforce that.
 
 ## Questions for counsel
 
 1. Does each of the instruments recommended in #23 (German eWpG Genussschein, French obligation on a DEEP register, Czech dluhopis, Portuguese obrigação) qualify as a "transferable security" under MiFID II Art. 4(1)(44) for ECSPR purposes, given dvdnd's holder cap and issuer clawback?
 2. Would the FSMA, AFM or AMF accept a CSP offering transferable securities that are issued and recorded on a public blockchain (Stellar), and what would they require from the register or transfer agent?
-3. Does dvdnd's escrow contract, which holds investor USDC until a raise succeeds or fails, count as a payment service or as holding client funds under ECSPR Art. 10 and PSD2, even though there is no admin withdrawal path?
-4. Does locking tokens in the `vault` contract during lock-up count as custody under ECSPR Art. 10(3)?
-5. If authorised holders can trade the token on the Stellar DEX, is that a "multilateral system" under MiFID II Art. 4(1)(19), and would the CSP, the issuer or nobody be treated as operating it?
+3. Does dvdnd's escrow contract, which holds investor USDC until a raise succeeds or fails, count as a payment service or as holding client funds under ECSPR Art. 10 and PSD2, even though there is no admin withdrawal path? Is controlling that contract custody of crypto-assets under MiCA Art. 3(1)(16)(a) and (17)?
+4. Does locking tokens in the `vault` contract during lock-up count as custody under ECSPR Art. 10(3), or can recital 28 (ESMA_QA_801) cover tokens registered on the issuer's own Stellar asset?
+5. If authorised holders can trade the token on the Stellar DEX, is that a "multilateral system" under MiFID II Art. 1(7) and Art. 4(1)(19), and would the CSP, the issuer or nobody be treated as operating it?
 6. In Option B, can dvdnd keep running the platform key and the eligibility gate as an outsourced operational function under Art. 9, or must the CSP hold those keys itself?
 7. Does dvdnd's residence-based eligibility gate (which excludes US persons and sanctioned countries) fit ESMA's statement that access to the website of a crowdfunding platform "cannot be reserved or restricted to a preselected group of investors" (ESMA_QA_2053, formerly Q&A 5.19)?
 8. Does the general EUR 2,500 application fee in Art. 28 §1 of the Royal Decree of 17 May 2012 apply to CSPs, what is the FSMA's annual levy for a CSP, and how long does an FSMA authorisation take in practice?
@@ -253,6 +263,7 @@ ESMA
 - Q&A tool entries, each at https://www.esma.europa.eu/publications-data/questions-answers/<ID> : 801, 803, 804, 810, 2047, 2048, 2052, 2053, 2437, 2501, 2601
 - Guidelines on the qualification of crypto-assets as financial instruments, ESMA75453128700-1323 (Final Report, 17 December 2024): https://www.esma.europa.eu/sites/default/files/2024-12/ESMA75453128700-1323_Final_Report_Guidelines_on_the_conditions_and_criteria_for_the_qualification_of_CAs_as_FIs.pdf
 - Compliance table, ESMA75-113276571-1626: https://www.esma.europa.eu/sites/default/files/2025-10/ESMA75-113276571-1626_Compliance_table_Guidelines_on_qualification_of_crypto-assets_as_financial_instruments.pdf
+- Opinion on the trading venue perimeter, ESMA70-156-6360 (2 February 2023): https://www.esma.europa.eu/sites/default/files/library/ESMA70-156-6383%20Final%20Report%20on%20ESMA%27s%20Opinion%20on%20the%20trading%20venue%20perimeter.pdf
 - Market report "Crowdfunding in the EU 2025", ESMA50-481369926-30854: https://www.esma.europa.eu/sites/default/files/2025-12/ESMA50-481369926-30854_ESMA_Market_Report_Crowdfunding_in_the_EU_2025.pdf
 
 Belgium (FSMA)
@@ -283,3 +294,4 @@ dvdnd repository
 
 Stellar
 - Asset Design Considerations (Controlling access to an asset with flags): https://developers.stellar.org/docs/tokens/control-asset-access
+- SEP-8 Regulated Assets: https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0008.md
