@@ -3,7 +3,7 @@
 - Date: 2026-12-17
 - Jurisdiction scope: EU level (Regulation (EU) 2020/1503 "ECSPR", read with MiFID II, MiCA and the DLT Pilot Regime), and national authorisation in Belgium (FSMA), the Netherlands (AFM) and France (AMF).
 - Repository scope boundary: `research_notes/profit-right-legal-form.md` (#23) already covers which national legal form the profit right should take and defers the ECSPR licence question to this issue. This note does not repeat that work. It uses its conclusion (profit-linked bonds or Genussscheine issued as securities, not bare contracts) as the starting point. Whether the token is a MiFID financial instrument in general is #18, broker/ATS risk is #21, transfer-agent rules are #22, GDPR/AML is #24 and tax is #25. This note only touches those where the ECSPR answer depends on them.
-- Method: EU law was read on EUR-Lex (the original OJ text and the EUR-Lex amendment history). Quotes from web pages (EUR-Lex, the ESMA Q&A tool, the FSMA, AFM and AMF sites, the Dutch official journals, GitHub and the Stellar docs) were checked character by character against the live page between 16 and 17 December 2026. Quotes from PDFs (ESMA guidelines, trading venue Opinion, market report and compliance table, the AMF guides, the Belgian bill and Royal Decree, the Council document) were checked by exact phrase search in the PDF text. ESMA Q&As are cited by their ID in ESMA's Q&A tool, with the old number from the ECSPR Q&A document in brackets where there is one. Where a statement is my reading of a text and not what the text says, it is marked Interpretation. If I could not find a figure in an official source, the note says so instead of estimating.
+- Method: EU law was read on EUR-Lex (the original OJ text and the EUR-Lex amendment history). Quotes from web pages (EUR-Lex, the ESMA Q&A tool, the FSMA, AFM and AMF sites, the Dutch official journals, GitHub and the Stellar docs) were checked character by character against the live page between 16 and 17 December 2026. Quotes from PDFs (ESMA guidelines, trading venue Opinion, market report and compliance table, the AMF guides, the Belgian bill and Royal Decree, the Council document) were checked by exact phrase search in the PDF text. ESMA Q&As are cited by their ID in ESMA's Q&A tool, with the old number from the ECSPR Q&A document in brackets where there is one. Where a statement is my reading of a text and not what the text says, it is marked Interpretation. If I could not find a figure in an official source, the note says so instead of estimating. The Prospectus Regulation and Regulation (EU) 2024/2809 quotes added on 19 December 2026 were checked character by character against copies of the EUR-Lex pages saved from a browser that day.
 
 > **Disclaimer:** This is research to frame decisions, not legal advice. Final positions will be reviewed by qualified counsel.
 
@@ -53,6 +53,8 @@ Interpretation: the flat listing fee does not change the analysis. The definitio
 The ECSPR "does not apply to" "crowdfunding offers with a consideration of more than EUR 5 000 000, which are to be calculated over a period of 12 months" (Art. 1(2)(c)). The sum counts, for one project owner:
 - (i) the total consideration of its crowdfunding offers of transferable securities and admitted instruments and the amounts raised through crowdfunding loans, and
 - (ii) "the total consideration of offers to the public of transferable securities made by the project owner ... pursuant to the exemption under Article 1(3), or Article 3(2), of Regulation (EU) 2017/1129" (Art. 1(2)(c)(ii)).
+
+Prospectus Regulation Art. 1(3) was deleted by Regulation (EU) 2024/2809, Art. 1, point (1)(a), so that part of the cross-reference no longer points to an exemption. Interpretation: offers exempt under Art. 3(2) still count toward the EUR 5M.
 
 ESMA confirms the calculation. It adds up (a) the project owner's crowdfunding offers of securities and admitted instruments, (b) its crowdfunding loans and (c) its prospectus-exempt public offers. If that sum is above EUR 5,000,000, "the offer shall be considered as not covered by the ECSPR" (ESMA_QA_2437, 12/02/2025). The 12 months are the 12 months "preceding the date of launch" (ESMA_QA_2047, formerly Q&A 3.15), and the limit applies "irrespective of the fact that the crowdfunding offer is made on a single or several crowdfunding platforms" (ESMA_QA_2048, formerly Q&A 3.16).
 
@@ -198,6 +200,10 @@ Option C: each company offers only its own raise. ESMA says this is not a crowdf
 
 Options A and B have one more advantage. An offer made through an authorised CSP is exempt from the prospectus obligation, "provided that it does not exceed the threshold laid down in point (c) of Article 1(2)" of the ECSPR (Prospectus Regulation Art. 1(4)(k), inserted by ECSPR Art. 46). Interpretation: Option C and raises above EUR 5M do not get this exemption.
 
+They do not need it below EUR 12M. Since 5 June 2026 (Regulation (EU) 2024/2809, Art. 4(3)), an offer is exempt from the prospectus obligation if "such offers are not subject to notification in accordance with Article 25" and "the total aggregated consideration in the Union for the securities offered is less than EUR 12 000 000 per issuer or offeror calculated over a period of 12 months" (Prospectus Regulation Art. 3(2)). A Member State may opt for EUR 5,000,000 instead (Art. 3(2a)). For offers exempt under either threshold, "a Member State may require the issuer to file and make available to the public" a short information document (Art. 3(2d)). Germany (WIB), the Netherlands (informatiedocument) and France (DIS) do. The #18 note (`research_notes/share-token-eu-classification.md`, PR #65) has the details per country.
+
+Interpretation: this makes Option C workable up to EUR 12M per company over 12 months without a prospectus, as long as the offer is not passported, the Member State has not opted for EUR 5M, and the national document is filed where one is required. MiFID II still applies to anyone placing the token or transmitting orders (section 4.3).
+
 ### 4.2 What "staying software" would mean in practice
 
 This is an interpretation, based on Art. 2(1)(a), Art. 9 and Art. 10 ECSPR and ESMA_QA_801, ESMA_QA_803 and ESMA_QA_810.
@@ -213,12 +219,14 @@ This is an interpretation, based on Art. 2(1)(a), Art. 9 and Art. 10 ECSPR and E
 
 Above the ECSPR ceiling there is no crowdfunding licence to use. "Reception and transmission of orders" and "placing of financial instruments without a firm commitment basis" are MiFID II investment services (Annex I, Section A, points (1) and (7)), which need authorisation as an investment firm (MiFID II Art. 5(1)). The optional national exemption in MiFID II Art. 3(1) does not help: it covers only persons that "are not allowed to provide any investment service except the reception and transmission of orders" and/or advice. Interpretation: that excludes placing. Authorised CSPs are themselves outside MiFID II (Directive (EU) 2020/1504, which inserts Art. 2(1)(p) into MiFID II). Interpretation: that exclusion does not cover a raise the ECSPR itself does not apply to, so placing it would still need a MiFID authorisation. Counsel should confirm this.
 
+The prospectus is a separate question. Art. 1(4)(k) does not cover a raise above EUR 5M, but Art. 3(2) of the Prospectus Regulation exempts offers that are not passported and stay below EUR 12M in the Union per issuer or offeror over 12 months, unless the Member State has opted for EUR 5M (Art. 3(2a); see 4.1 and #18). Interpretation: a raise of EUR 5-12M can go ahead without a prospectus, with the national information document where one applies. The MiFID question above stays.
+
 ---
 
 ## What this means for dvdnd
 
 1. Fix the instrument first. The ECSPR route needs a transferable security or an admitted instrument. A contract right recorded only in `agreement.ts` is not clearly either. Once it is a freely transferable token it may already count as a transferable security under MiFID II Art. 4(1)(44), and that is the #18 question; the label does not decide it. Building it as a profit-linked bond or a securitised Genussschein (#23) makes the ECSPR route clear.
-2. Cap ECSPR raises at EUR 5M per company per 12 months, counting earlier prospectus-exempt offers. Raises above that go through the Prospectus Regulation and a MiFID investment firm, which is outside a software company's reach.
+2. Cap ECSPR raises at EUR 5M per company per 12 months, counting earlier prospectus-exempt offers. A raise above that, or any raise under Option C, needs no prospectus below EUR 12M per company over 12 months if it is not passported (Prospectus Regulation Art. 3(2)), unless the Member State has opted for EUR 5M (Art. 3(2a)). Budget for the national document where one applies (German WIB, Dutch informatiedocument, French DIS; see the #18 note). Placing the token or transmitting orders still needs a MiFID investment firm (section 4.3), which is outside a software company's reach.
 3. Prefer Option B for the first launch: partner with an authorised CSP. The CSP is the regulated party and may outsource operational functions to dvdnd under Art. 9, but it stays fully responsible, and the ECSPR has no tied-agent regime (ESMA_QA_804). So the platform must run in the CSP's name, with dvdnd as its technology supplier. ESMA's trading venue Opinion takes a similar line for trading systems: where an investment firm sets the rules and "merely uses a software provider", the firm is the operator and the software provider is not in scope (Annex, para 17). Ask candidate CSPs early whether their home regulator accepts tokenised securities on Stellar, because the ECSPR is silent on it.
 4. If dvdnd later wants its own licence, Belgium, the Netherlands and France all give the same passport, so the choice comes down to cost, speed and language. The Netherlands publishes the clearest costs and process. Belgium accepts an English KIIS for Belgian investors but has not published its CSP fees, so ask the FSMA and the AFM for fees and timelines before choosing. The host-state language rules (Art. 23(3), Art. 27(3)) apply in Germany, France, Czechia and Portugal whichever home state is chosen. Budget for the EUR 25,000 minimum safeguards.
 5. Change the contracts before any EU raise:
@@ -250,6 +258,8 @@ EU legislation (EUR-Lex)
 - Delegated Regulation (EU) 2022/2112 (authorisation application): https://eur-lex.europa.eu/eli/reg_del/2022/2112/oj/eng
 - Delegated Regulation (EU) 2022/2114 (entry knowledge test and loss simulation): https://eur-lex.europa.eu/eli/reg_del/2022/2114/oj/eng
 - Delegated Regulation (EU) 2022/2119 (KIIS): https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2119
+- Regulation (EU) 2017/1129 (Prospectus Regulation), consolidated text of 5 June 2026: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02017R1129-20260605
+- Regulation (EU) 2024/2809 (Listing Act): https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R2809
 - Directive 2014/65/EU (MiFID II): https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32014L0065
 - Directive (EU) 2020/1504 (CSPs excluded from MiFID II): https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32020L1504
 - Regulation (EU) 2023/1114 (MiCA): https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
@@ -291,6 +301,7 @@ dvdnd repository
 - ARCHITECTURE: https://github.com/forever8896/dvdnd/blob/main/ARCHITECTURE.md
 - Issue #18 (raise size of EUR 1-8M): https://github.com/forever8896/dvdnd/issues/18
 - research_notes/profit-right-legal-form.md (#23)
+- research_notes/share-token-eu-classification.md (#18, PR #65)
 
 Stellar
 - Asset Design Considerations (Controlling access to an asset with flags): https://developers.stellar.org/docs/tokens/control-asset-access
